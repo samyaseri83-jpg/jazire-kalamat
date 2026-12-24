@@ -1,4 +1,4 @@
-// سکه، فروشگاه هدهد و جزیره‌ی من
+// سکه، فروشگاه ${heroName()} و جزیره‌ی من
 const fn=n=>n.toLocaleString('fa-IR');
 let P={coins:0,own:[],wear:{},pos:{}};
 try{P=Object.assign(P,JSON.parse(localStorage.getItem('vazhe-p')||'{}'))}catch(e){}
@@ -31,10 +31,10 @@ const DECO={
 const SPOTS={hut:[100,190],house:[190,180],palace:[190,180],tree:[60,240],pond:[260,250],swing:[130,270],flag:[300,200],telescope:[210,290],abacus:[90,300],mailbox:[280,300],book:[160,230]};
 const coinBar=()=>`<span class="pill">🪙 ${fn(P.coins)}</span>`;
 function shop(back){
- app.innerHTML=`<div class="play"><div class="top"><button class="pill" id="home">خانه</button>${coinBar()}</div><h2 class="title">فروشگاه هدهد</h2><div class="guide">${hoopoe('idle',170)}</div><div class="opts">${Object.entries(WEAR).map(([k,w])=>{const own=P.own.includes(k),on=P.wear[w.slot]==k;return `<button data-k="${k}" class="${on?'ok':''}" ${!own&&P.coins<w.c?'disabled':''}><svg width="60" viewBox="30 -8 90 125">${w.svg}</svg>${w.n}<small>${on?'پوشیده':own?'بپوش':'🪙 '+fn(w.c)}</small></button>`}).join('')}</div></div>`;
+ app.innerHTML=`<div class="play"><div class="top"><button class="pill" id="home">خانه</button>${coinBar()}</div><h2 class="title">فروشگاه ${heroName()}</h2><div class="guide">${hero('idle',170)}</div><div class="opts">${Object.entries(WEAR).map(([k,w])=>{const own=P.own.includes(k),on=P.wear[w.slot]==k;return `<button data-k="${k}" class="${on?'ok':''}" ${!own&&P.coins<w.c?'disabled':''}><svg width="60" viewBox="30 -8 90 125">${w.svg}</svg>${w.n}<small>${on?'پوشیده':own?'بپوش':'🪙 '+fn(w.c)}</small></button>`}).join('')}</div></div>`;
  document.getElementById('home').onclick=back;
  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,w=WEAR[k];
-  if(!P.own.includes(k)){P.coins-=w.c;P.own.push(k);P.wear[w.slot]=k;beep([660,880,1100])}else if(P.wear[w.slot]==k)delete P.wear[w.slot];else P.wear[w.slot]=k;
+  if(!P.own.includes(k)){P.coins-=w.c;P.own.push(k);P.wear[w.slot]=k;sfx('buy')}else if(P.wear[w.slot]==k)delete P.wear[w.slot];else P.wear[w.slot]=k;
   save();shop(back)});
 }
 let moving=null;
@@ -45,7 +45,7 @@ function island(back){
  <svg id="land" width="100%" viewBox="0 0 360 340"><ellipse cx="180" cy="240" rx="175" ry="110" fill="#7fe3e0" opacity=".6"/><ellipse cx="180" cy="232" rx="160" ry="98" fill="#ffe3a3" stroke="#14365c" stroke-width="4"/><ellipse cx="180" cy="220" rx="138" ry="80" fill="#56c46a" stroke="#14365c" stroke-width="3"/>${shown.map(([k,[x,y]])=>`<g data-m="${k}" transform="translate(${x} ${y})"><rect x="-30" y="-55" width="60" height="55" fill="transparent" stroke="none"/>${DECO[k].s}</g>`).join('')}</svg>
  <div class="opts">${Object.entries(DECO).map(([k,d])=>{const own=has(k),locked=!own&&(d.gift||P.coins<d.c||(d.need&&!has(d.need)));return `<button data-k="${k}" class="${own?'ok':''}" ${locked||own?'disabled':''}><svg width="70" viewBox="-50 -76 100 82">${d.s}</svg>${d.n}<small>${own?'داری':d.gift?'جایزه‌ی '+d.gift:(d.need&&!has(d.need)?'اول '+DECO[d.need].n:'🪙 '+fn(d.c))}</small></button>`}).join('')}</div></div>`;
  document.getElementById('home').onclick=()=>{moving=null;back()};
- app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;P.coins-=DECO[k].c;P.own.push(k);save();beep([660,880,1100]);island(back)});
+ app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;P.coins-=DECO[k].c;P.own.push(k);save();sfx('buy');island(back)});
  const land=document.getElementById('land');
  land.onclick=e=>{const g=e.target.closest('[data-m]');
   if(moving){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(land.getScreenCTM().inverse());

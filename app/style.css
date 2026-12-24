@@ -47,3 +47,25 @@ button:focus-visible{outline:4px solid #fff}
 .opts button:disabled:not(.ok):not(.no){opacity:.6}
 .menu{margin-top:22px}.menu button{background:var(--foam);border-radius:20px;font-size:18px}
 .hero .top{margin-bottom:4px}#land{margin-bottom:12px}
+.hero-c{display:inline-block;animation:breathe 2s ease-in-out infinite}.hero-c svg{margin:auto;overflow:visible}
+@keyframes breathe{50%{transform:translateY(-8px) scale(1.03,.97)}}
+.hero-c.happy{animation:dance .7s ease-in-out 3}@keyframes dance{25%{transform:translateY(-26px) rotate(-12deg)}75%{transform:translateY(-10px) rotate(12deg)}}
+.hero-c.sad{animation:shake .5s 2}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 3.5s infinite}@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.tail{transform-origin:45px 100px;animation:wag 1.2s ease-in-out infinite alternate}@keyframes wag{to{transform:rotate(8deg)}}
+.combo .hero-c{filter:drop-shadow(0 0 14px #ffdd00) drop-shadow(0 0 26px #ff6a00)}
+.boss{margin:auto;animation:breathe 1.6s ease-in-out infinite}.boss.hit{animation:hit .6s}
+@keyframes hit{20%{transform:scale(.75) rotate(-14deg);filter:brightness(2)}60%{transform:scale(1.1) rotate(10deg)}}
+.boss .leg{animation:sway 1s ease-in-out infinite alternate}
+.hp{height:14px;border:3px solid var(--ink);border-radius:10px;background:#fff;overflow:hidden;width:70%;margin:4px auto}.hp i{display:block;height:100%;background:#ff4d5e;transition:width .5s}
+.sign{animation:drop .45s cubic-bezier(.3,1.6,.5,1)}@keyframes drop{from{transform:translateY(-40px) scale(.8);opacity:0}}
+.opts button{animation:rise .35s backwards}.opts button:nth-child(2){animation-delay:.07s}.opts button:nth-child(3){animation-delay:.14s}.opts button:nth-child(4){animation-delay:.21s}
+@keyframes rise{from{transform:translateY(30px);opacity:0}}
+.opts button.ok{animation:pop .45s}.opts button.no{animation:shake .4s}
+.fly{position:fixed;z-index:9;font-size:34px;pointer-events:none;font-style:normal}.fly.trip svg{width:80px;height:80px}
+.banner{position:fixed;top:38%;left:0;right:0;z-index:8;text-align:center;font-size:40px;font-weight:bold;color:#fff;-webkit-text-stroke:8px #c9382a;paint-order:stroke fill;pointer-events:none;animation:banner 1.3s forwards}
+@keyframes banner{0%{transform:scale(0)}30%{transform:scale(1.2)}80%{opacity:1}100%{opacity:0;transform:translateY(-60px)}}
+.end .chest{animation:wobble .25s 4,pop .5s 1s}@keyframes wobble{50%{transform:rotate(6deg)}}
+#mute{position:fixed;left:10px;bottom:12px;z-index:7;background:#fffaf0;border:3px solid #14365c;border-radius:50%;width:48px;height:48px;font-size:22px}
+.colors{display:flex;gap:10px;justify-content:center}.colors button{border:4px solid var(--ink);border-radius:20px;padding:10px 18px}.colors button.on{box-shadow:0 0 0 5px var(--sun)}
+.fish{position:fixed;font-size:32px;pointer-events:none;bottom:60px;right:-50px;animation:swim 11s linear infinite}@keyframes swim{to{transform:translate(-120vw,-50px)}}
