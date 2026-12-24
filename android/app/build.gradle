@@ -2,7 +2,7 @@ plugins { id 'com.android.application' version '8.5.2' }
 android {
   namespace 'ir.vazhe.bazi'
   compileSdk 34
-  defaultConfig { applicationId 'ir.vazhe.bazi'; minSdk 24; targetSdk 34; versionCode 6; versionName '5' }
+  defaultConfig { applicationId 'ir.vazhe.bazi'; minSdk 24; targetSdk 34; versionCode 7; versionName '6' }
   // کلید ثابت آزمایشی تا نسخه‌ی تازه روی قبلی نصب شود
   signingConfigs { debug { storeFile file('../debug.keystore'); storePassword 'android'; keyAlias 'androiddebugkey'; keyPassword 'android' } }
   sourceSets { main { assets.srcDirs = ['../../app'] } }
