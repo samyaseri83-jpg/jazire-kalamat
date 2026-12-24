@@ -10,5 +10,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
       - run: gradle -p android assembleDebug
+      # نام فایل از شماره‌ی نسخه ساخته می‌شود
+      - id: ver
+        run: |
+          v=$(grep -oP "versionName '\K[^']+" android/app/build.gradle)
+          cp android/app/build/outputs/apk/debug/app-debug.apk "jazire-danayi-v$v.apk"
+          echo "name=jazire-danayi-v$v" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
-        with: { name: vazhe-apk, path: android/app/build/outputs/apk/debug/app-debug.apk }
+        with: { name: "${{ steps.ver.outputs.name }}", path: "${{ steps.ver.outputs.name }}.apk" }
