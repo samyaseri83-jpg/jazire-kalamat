@@ -1,0 +1,7 @@
+plugins { id 'com.android.application' version '8.5.2' }
+android {
+  namespace 'ir.vazhe.bazi'
+  compileSdk 34
+  defaultConfig { applicationId 'ir.vazhe.bazi'; minSdk 24; targetSdk 34; versionCode 1; versionName '1.0' }
+  sourceSets { main { assets.srcDirs = ['../../app'] } }
+}
