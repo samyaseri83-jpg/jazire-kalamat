@@ -37,3 +37,13 @@ button{font:inherit;font-weight:bold;color:var(--ink);border:0;cursor:pointer;ba
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 button:focus-visible{outline:4px solid #fff}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.tabs{display:flex;gap:6px;padding:10px 8px;background:#ffe9bd}
+.tabs button{flex:1;background:var(--foam);border:3px solid var(--ink);border-radius:18px;padding:8px 2px;font-size:16px;box-shadow:0 4px 0 var(--ink)}
+.tabs button.on{background:var(--sun);transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.word.ask{font-size:25px;-webkit-text-stroke:5px #5a3215;line-height:1.9}
+.logo,.title{color:var(--foam);margin:8px}.logo{font-size:36px;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill}
+.hint{color:#fff;font-weight:bold;margin:6px 0 14px;font-size:18px}
+.opts button b{display:block;font-size:40px}.opts button small{display:block;font-size:14px}.opts button svg{margin:auto}
+.opts button:disabled:not(.ok):not(.no){opacity:.6}
+.menu{margin-top:22px}.menu button{background:var(--foam);border-radius:20px;font-size:18px}
+.hero .top{margin-bottom:4px}#land{margin-bottom:12px}
