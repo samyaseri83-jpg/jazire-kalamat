@@ -1,30 +1,39 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:Vazirmatn,"Noto Naskh Arabic",Tahoma,sans-serif;min-height:100vh;color:#2b2150;overflow-x:hidden;
-background:linear-gradient(#6fc8ff,#bfe9ff 55%,#9be27a 55.2%,#4fb85a)}
-.sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.sky span{position:absolute;font-size:56px;opacity:.85;animation:drift linear infinite}
-@keyframes drift{from{transform:translateX(-25vw)}to{transform:translateX(115vw)}}
-#app{position:relative;z-index:1;max-width:480px;margin:auto;padding:16px;direction:rtl;text-align:center}
-h1{font-size:34px;color:#fff;text-shadow:0 4px 0 #2a6fb8;margin:8px}
-.card{background:#fffdf6;border-radius:28px;padding:22px 16px;box-shadow:0 10px 0 #0002;margin:12px 0}
-button{font:inherit;font-weight:bold;border:0;border-radius:20px;cursor:pointer;color:#fff;background:#7b5cff;box-shadow:0 6px 0 #4a32b8;padding:14px;font-size:21px}
-button:active{transform:translateY(4px);box-shadow:0 2px 0 #4a32b8}
-.map{display:flex;flex-direction:column;gap:16px;padding:10px 0 30px}
-.node{width:92px;height:92px;border-radius:50%;font-size:30px;align-self:center;background:#ff9f1c;box-shadow:0 8px 0 #c46e00;border:5px solid #fff}
-.node:nth-child(4n+1){transform:translateX(70px)}.node:nth-child(4n+3){transform:translateX(-70px)}
-.node small{display:block;font-size:13px}
-.node.lock{background:#aab;box-shadow:0 8px 0 #778}
-.top{display:flex;justify-content:space-between;align-items:center;font-size:22px}
-.top button{padding:6px 16px;font-size:18px}
-.bar{height:16px;background:#0002;border-radius:10px;margin:10px 0;overflow:hidden}.bar i{display:block;height:100%;background:#ffcc00;transition:width .4s}
-.word{font-size:46px;font-weight:bold;margin:10px}
-.tag{display:inline-block;border-radius:30px;padding:4px 18px;color:#fff;background:#18b27b}.tag.ant{background:#ff5d73}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}.opts button{min-height:84px}
-button.ok{background:#1fbf6b;box-shadow:0 6px 0 #11824a;animation:pop .4s}
-button.no{background:#ff4d5e;box-shadow:0 6px 0 #b3202f;animation:shake .4s}
+:root{--ink:#14365c;--sea:#1fb5c4;--deep:#0d7fa6;--sand:#ffe3a3;--leaf:#35a85a;--coral:#ff6b57;--sun:#ffc52e;--foam:#fffaf0}
+body{font-family:Vazirmatn,"Noto Naskh Arabic",Tahoma,sans-serif;color:var(--ink);min-height:100vh;overflow-x:hidden;background:linear-gradient(#35c6cf,#1594b4 60%,#0d6f99) fixed}
+#app{max-width:480px;margin:auto;text-align:center;direction:rtl}
+svg{display:block}
+button{font:inherit;font-weight:bold;color:var(--ink);border:0;cursor:pointer;background:none}
+.hero{background:linear-gradient(#8fdcff,#d8f4ff 70%,#ffe9bd);padding:14px 16px 0}
+.hero h1{font-size:38px;color:var(--foam);-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;line-height:1.6}
+.hero .row{display:flex;align-items:flex-end;justify-content:center;gap:8px}
+.bubble{background:#fff;border:3px solid var(--ink);border-radius:20px 20px 4px 20px;padding:8px 14px;margin-bottom:46px;font-size:16px;font-weight:bold}
+.map{position:relative}.map svg{width:100%;height:auto}
+.isle{cursor:pointer}.isle.lock{cursor:default;filter:grayscale(.85) brightness(.92)}
+.isle.now .flag{animation:bob 1.2s ease-in-out infinite}
+.wave{animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{to{transform:translateX(18px)}}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.play{padding:12px 16px;min-height:100vh}
+.top{display:flex;justify-content:space-between;align-items:center}
+.pill{background:var(--foam);border:3px solid var(--ink);border-radius:30px;padding:4px 16px;box-shadow:0 4px 0 var(--ink);font-size:18px}
+.lives{display:flex;gap:4px}.lives svg{width:34px;height:31px}
+.dots{display:flex;gap:6px;margin:18px 0 8px}.dots i{flex:1;height:12px;border-radius:8px;background:#0004}.dots i.on{background:var(--sun)}
+.sign{position:relative;margin:10px 0 0;border:5px solid #6b3f1d;border-radius:18px;padding:14px 10px 20px;background:repeating-linear-gradient(#d9a15c 0 30px,#c98f4b 30px 33px);box-shadow:0 8px 0 #0004}
+.sign span{display:inline-block;border-radius:20px;padding:2px 16px;background:var(--leaf);color:#fff;font-weight:bold}.sign span.ant{background:#c9382a}
+.word{font-size:52px;font-weight:bold;color:var(--foam);-webkit-text-stroke:7px #5a3215;paint-order:stroke fill;line-height:1.7}
+.guide{display:flex;justify-content:center;margin:6px 0;min-height:130px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.opts button{min-height:86px;font-size:24px;background:var(--sand);border:4px solid var(--ink);border-radius:46% 46% 30% 30%/40% 40% 34% 34%;box-shadow:0 7px 0 var(--ink)}
+.opts button:active{transform:translateY(5px);box-shadow:0 2px 0 var(--ink)}
+.opts button.ok{background:#7ee08f;animation:pop .45s}.opts button.no{background:var(--coral);animation:shake .4s}
 @keyframes pop{50%{transform:scale(1.12)}}
 @keyframes shake{25%{transform:translateX(10px)}75%{transform:translateX(-10px)}}
-.mascot{font-size:80px;animation:hop 1.6s ease-in-out infinite}
-@keyframes hop{50%{transform:translateY(-14px)}}
+.end{margin:12vh 16px 0;background:var(--foam);border:5px solid var(--ink);border-radius:30px;padding:20px;box-shadow:0 10px 0 #0004}
+.end svg{margin:auto}.end h2{margin:10px 0}
+.stars{display:flex;justify-content:center;gap:8px;direction:ltr}.stars svg{width:62px;height:60px;margin:0;animation:pop .6s both}.stars svg:nth-child(2){animation-delay:.25s}.stars svg:nth-child(3){animation-delay:.5s}
+.big{background:var(--sun);border:4px solid var(--ink);border-radius:40px;box-shadow:0 7px 0 var(--ink);padding:10px 34px;font-size:22px;margin:14px 0 6px}
 .confetti{position:fixed;top:-20px;width:11px;height:18px;z-index:5;animation:fall 2.8s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+button:focus-visible{outline:4px solid #fff}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
