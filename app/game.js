@@ -1,13 +1,13 @@
-const ALL=WORDS.trim().split('\n').map(l=>{const[d,t,q,a]=l.split('|').map(x=>x.trim());return{d,q,a,k:t=='متضاد'?'ant':'syn'}});
-const syn=ALL.filter(x=>x.k=='syn'),ant=ALL.filter(x=>x.k=='ant');
+const ALL=WORDS.trim().split('\n').map(l=>{const[d,t,q,a]=l.split('|').map(x=>x.trim());return{d,q,a,k:t=='متضاد'?'ant':t=='هم‌خانواده'?'fam':'syn'}});
+const syn=ALL.filter(x=>x.k=='syn'),ant=ALL.filter(x=>x.k=='ant'),fam=ALL.filter(x=>x.k=='fam');
 // مرحله‌ها به ترتیب درس‌ها؛ هر درس، اول مترادف و بعد متضاد
 const num=d=>+d.replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
-const fa_d=d=>d;
+const words=s=>s.split(/[،\s]+/).filter(w=>w.length>2);
 const QS=QUIZ.trim().split('\n').map(l=>{const[b,d,q,a,...w]=l.split('|');return{b,d,q,a,w,k:'quiz'}});
 const SUBJECTS=['فارسی','علوم','ریاضی','اجتماعی'];
 function levelsOf(sub){
  const out=[],src=sub=='فارسی'?ALL:QS.filter(x=>x.b==sub);
- [...new Set(src.map(x=>x.d))].sort((a,b)=>num(a)-num(b)).forEach(d=>['syn','ant','quiz'].forEach(k=>{
+ [...new Set(src.map(x=>x.d))].sort((a,b)=>num(a)-num(b)).forEach(d=>['syn','ant','fam','quiz'].forEach(k=>{
   const l=src.filter(x=>x.d==d&&x.k==k),parts=Math.ceil(l.length/8);
   for(let i=0;i<parts;i++)out.push(l.slice(Math.floor(i*l.length/parts),Math.floor((i+1)*l.length/parts)));
  }));
@@ -39,7 +39,7 @@ function map(){
  scrollTo(0,0);const now=app.querySelector('.isle.now');if(now&&stars[0])now.scrollIntoView({block:'center'});
 }
 function play(n){
- const list=mix(LEVELS[n]),kind=list[0].k,pool=kind=='syn'?syn:kind=='ant'?ant:[];
+ const list=mix(LEVELS[n]),kind=list[0].k,pool=kind=='syn'?syn:kind=='ant'?ant:kind=='fam'?fam:[];
  let i=0,lives=3,wrong=0;
  function ask(){
   const it=list[i];
@@ -47,8 +47,8 @@ function play(n){
   const good=new Set([it.a,it.q,...pool.filter(p=>p.q==it.q).map(p=>p.a),...pool.filter(p=>p.a==it.a).map(p=>p.q)]);
   if(it.a=='سخت'||it.a=='آسان')good.add('سختی');
   if(['خوشحال','شادی‌آور'].includes(it.a))['شاد','خوشحال','شادی‌آور'].forEach(w=>good.add(w));
-  const others=it.w?it.w:mix([...new Set(pool.map(p=>p.a))].filter(a=>!good.has(a))).slice(0,3);
-  app.innerHTML=`<div class="play"><div class="top"><button class="pill" id="back">نقشه</button><span class="pill coins">🪙 ${fn(P.coins)}</span><div class="lives" aria-label="جان">${[0,1,2].map(k=>HEART(k<lives)).join('')}</div></div><div class="dots">${list.slice(0,LEVELS[n].length).map((_,k)=>`<i class="${k<i?'on':''}"></i>`).join('')}</div><div class="sign"><span class="${kind=='ant'?'ant':''}">${kind=='syn'?'هم‌معنیِ':kind=='ant'?'مخالفِ':subject+(subject=='ریاضی'?'، فصل ':'، درس ')+it.d}</span><div class="word ${kind=='quiz'?'ask':''}">${it.q}</div></div><div class="guide">${hoopoe('idle',130)}</div><div class="opts">${mix([it.a,...others]).map(o=>`<button>${o}</button>`).join('')}</div></div>`;
+  const others=it.w?it.w:mix([...new Set(pool.map(p=>p.a))].filter(a=>!good.has(a)&&!words(a).some(w=>[...good].some(x=>words(x).includes(w))))).slice(0,3);
+  app.innerHTML=`<div class="play"><div class="top"><button class="pill" id="back">نقشه</button><span class="pill coins">🪙 ${fn(P.coins)}</span><div class="lives" aria-label="جان">${[0,1,2].map(k=>HEART(k<lives)).join('')}</div></div><div class="dots">${list.slice(0,LEVELS[n].length).map((_,k)=>`<i class="${k<i?'on':''}"></i>`).join('')}</div><div class="sign"><span class="${kind=='ant'?'ant':''}">${kind=='syn'?'هم‌معنیِ':kind=='ant'?'مخالفِ':kind=='fam'?'هم‌خانواده‌ی':subject+(subject=='ریاضی'?'، فصل ':'، درس ')+it.d}</span><div class="word ${kind=='quiz'?'ask':''}">${it.q}</div></div><div class="guide">${hoopoe('idle',130)}</div><div class="opts">${mix([it.a,...others]).map(o=>`<button>${o}</button>`).join('')}</div></div>`;
   scrollTo(0,0);
   document.getElementById('back').onclick=()=>{n=-1;map()};
   const bs=[...app.querySelectorAll('.opts button')];
