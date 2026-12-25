@@ -1,0 +1,18 @@
+name: Story voices
+on:
+  push:
+    paths: ['story/lines.txt', 'story/make_voices.sh', '.github/workflows/voices.yml']
+permissions:
+  contents: write
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: bash story/make_voices.sh
+      - run: |
+          git config user.name voices-bot
+          git config user.email voices-bot@users.noreply.github.com
+          git add story/voices
+          git commit -m "صداهای موقت داستان" && git pull --rebase && git push
