@@ -1,0 +1,23 @@
+body{overflow:hidden;height:100vh}
+#stage{position:fixed;left:50%;top:50%;width:360px;height:640px;direction:rtl;text-align:center}
+#tt{position:absolute;top:120px;left:0;right:0;font-size:44px;color:#fff;-webkit-text-stroke:8px #4a2a78;paint-order:stroke fill;transition:.8s}#tt.small{top:6px;font-size:24px}
+.who{position:absolute;opacity:0;transition:opacity .5s,transform .6s cubic-bezier(.3,1.6,.5,1)}.who svg{filter:drop-shadow(0 8px 6px #2a0f4a55)}
+#uni{left:2px;top:348px;transform:translateX(-120px)}#hud{right:2px;top:374px;transform:translateX(120px)}#oct{left:105px;top:48px;transform:translateY(-140px) scale(.3)}
+#stage .who.show{opacity:1;transform:none}
+.talk>*{animation:talk .42s ease-in-out infinite}@keyframes talk{50%{transform:translateY(-9px) scale(1.04,.96)}}
+#stage .who.shrink{transform:translate(120px,-60px) scale(.35) rotate(25deg);transition:transform 2.5s}
+.jumpy>*{animation:dance .7s infinite}
+#lab{position:absolute;top:195px;left:0;overflow:visible}
+#bits circle{transition:transform 1s cubic-bezier(.4,0,.3,1),opacity 1.2s}
+#water,#flame,#steam,#filter{opacity:0;transition:opacity 1s}#water.show,#flame.show,#steam.show,#filter.show{opacity:1}
+#water.boil{opacity:0;transition:opacity 2.5s}
+#flame.show{animation:flick .25s infinite alternate}@keyframes flick{to{transform:translateY(-4px)}}
+#steam path{animation:rise2 1.2s linear infinite}@keyframes rise2{from{transform:translateY(10px)}to{transform:translateY(-24px)}}
+#magnet{opacity:0;transform:translate(180px,-30px);transition:transform .9s,opacity .5s}#magnet.show{opacity:1;transform:translate(180px,62px)}#magnet.show.away{transform:translate(360px,-70px);opacity:0}
+#sub{position:absolute;left:10px;right:10px;bottom:8px;min-height:92px;background:#fffaf0;border-radius:22px;padding:8px 12px;font-size:19px;font-weight:bold;line-height:1.7;box-shadow:0 6px 0 #7a4a9a;opacity:0;transition:opacity .3s}
+#sub.on{opacity:1}#sub b{display:block;font-size:14px}#sub.h b{color:#c46a10}#sub.u b{color:#c22f86}#sub.o b{color:#6b35b8}
+#ask{position:absolute;left:14px;right:14px;top:120px;background:linear-gradient(#fff,#f0e4ff);border-radius:28px;padding:16px;box-shadow:0 10px 0 #7a4a9a,0 20px 30px #2a0f4a88;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1);z-index:3}
+#ask.on{transform:scale(1)}#ask p{font-size:22px;font-weight:bold;margin-bottom:10px}#ask small{display:block;margin-top:10px}
+#ask button{display:block;width:100%;margin:10px 0;padding:12px;font-size:19px;border-radius:20px;background:linear-gradient(#fffdf2,#ffdf9c);box-shadow:0 5px 0 #7a4a9a}
+#ask button.ok{background:linear-gradient(#d6ffd0,#5fd67a)}#ask button.no{background:linear-gradient(#ffc2b5,#ff5f4d)}
+#go{position:absolute;left:70px;right:70px;top:300px;z-index:4}
