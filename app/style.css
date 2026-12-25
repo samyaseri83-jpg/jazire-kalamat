@@ -91,3 +91,10 @@ body{background:linear-gradient(#4a3fb0,#b765b8 45%,#ffab9a 72%,#ffd59a) fixed}
 .hair{transform-box:fill-box;animation:wave 1.6s ease-in-out infinite alternate}@keyframes wave{to{transform:translateX(-6px)}}
 .hero-c svg,.boss{filter:drop-shadow(0 10px 8px #2a0f4a44)}
 .hero{background:none}
+.cats{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 14px}.cats button{background:#fff;border-radius:20px;padding:5px 12px;font-size:15px;box-shadow:0 3px 0 #7a4a9a}.cats button.on{background:var(--sun)}
+.aura{animation:breathe 1.4s ease-in-out infinite}
+.room{position:relative;margin-bottom:12px}.room .pal{position:absolute;right:0;bottom:0;pointer-events:none}
+.scene{height:110px;display:flex;align-items:center;justify-content:center;font-size:68px}.scene span{animation:pop .6s,breathe 2s .6s infinite}
+.cast{display:flex;justify-content:space-between;align-items:flex-end;direction:ltr;min-height:150px}.cast .talk svg{animation:hop .45s ease-in-out infinite}@keyframes hop{50%{transform:translateY(-12px) scale(1.05,.95)}}
+.say{background:#fffaf0;border-radius:22px;padding:10px 14px;margin:8px 0 14px;font-size:20px;font-weight:bold;line-height:1.8;min-height:96px;box-shadow:0 6px 0 #7a4a9a}.say b{display:block;font-size:14px;color:#8a3fb0}
+.tale .opts{grid-template-columns:1fr}.tale .opts button{min-height:56px;font-size:20px}

@@ -4,7 +4,8 @@ const syn=ALL.filter(x=>x.k=='syn'),ant=ALL.filter(x=>x.k=='ant'),fam=ALL.filter
 const num=d=>+d.replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
 const words=s=>s.split(/[،\s]+/).filter(w=>w.length>2);
 const QS=QUIZ.trim().split('\n').map(l=>{const[b,d,q,a,...w]=l.split('|');return{b,d,q,a,w,k:'quiz'}});
-const SUBJECTS=['فارسی','علوم','ریاضی','اجتماعی'];
+const SUBJECTS=['فارسی','دستور','شعر','علوم','ریاضی','اجتماعی'];
+const TOPIC={'دستور':{'۱':'فعل','۲':'نهاد','۳':'مفعول','۴':'صفت','۵':'نشانه‌ها','۶':'جمله‌ها'},'شعر':{'۱':'خرد','۲':'باز باران','۳':'روباه و زاغ'}};
 function levelsOf(sub){
  const out=[],src=sub=='فارسی'?ALL:QS.filter(x=>x.b==sub);
  [...new Set(src.map(x=>x.d))].sort((a,b)=>num(a)-num(b)).forEach(d=>['syn','ant','fam','quiz'].forEach(k=>{
@@ -21,11 +22,11 @@ choose(subject);
 const app=document.getElementById('app'),mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
 function party(){for(let i=0;i<70;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=`hsl(${Math.random()*360},90%,60%)`;c.style.animationDelay=Math.random()+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),4200)}}
 const fa=n=>n.toLocaleString('fa-IR');
-const ICON={'فارسی':'📖','علوم':'🔬','ریاضی':'🔢','اجتماعی':'🤝'};
+const ICON={'دستور':'✏️','شعر':'🪶','فارسی':'📖','علوم':'🔬','ریاضی':'🔢','اجتماعی':'🤝'};
 function home(){
- app.innerHTML=`<div class="play"><div class="top"><span></span>${coinBar()}</div><h1 class="logo">جزیره‌ی دانایی</h1><div class="guide">${hero('idle',160)}</div><p class="hint">امروز کدام جزیره؟</p><div class="opts">${SUBJECTS.map(s=>{const l=levelsOf(s),got=l.reduce((t,x)=>t+(saved[key(x)]||0),0);return `<button data-s="${s}"><b>${ICON[s]}</b>${s}<small>⭐ ${fa(got)} از ${fa(l.length*3)}</small></button>`}).join('')}</div><div class="opts menu"><button id="shop">👒 فروشگاه لباس</button><button id="isle">🏝️ جزیره‌ی من</button><button id="pick">🦄 انتخاب دوست</button></div></div>`;
+ app.innerHTML=`<div class="play"><div class="top"><span></span>${coinBar()}</div><h1 class="logo">جزیره‌ی دانایی</h1><div class="guide">${hero('idle',160)}</div><p class="hint">امروز کدام جزیره؟</p><div class="opts">${SUBJECTS.map(s=>{const l=levelsOf(s),got=l.reduce((t,x)=>t+(saved[key(x)]||0),0);return `<button data-s="${s}"><b>${ICON[s]}</b>${s}<small>⭐ ${fa(got)} از ${fa(l.length*3)}</small></button>`}).join('')}</div><div class="opts menu"><button id="shop">👒 فروشگاه لباس</button><button id="isle">🏝️ جزیره‌ی من</button><button id="pick">🦄 انتخاب دوست</button><button id="tales">🎬 داستان‌ها</button></div></div>`;
  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{choose(b.dataset.s);map()});
- document.getElementById('pick').onclick=()=>pickHero(home);muteBtn();
+ document.getElementById('pick').onclick=()=>pickHero(home);document.getElementById('tales').onclick=()=>tales(home);muteBtn();
  document.getElementById('shop').onclick=()=>shop(home);
  document.getElementById('isle').onclick=()=>island(home);
  scrollTo(0,0);
@@ -52,7 +53,7 @@ function play(n){
   if(it.a=='سخت'||it.a=='آسان')good.add('سختی');
   if(['خوشحال','شادی‌آور'].includes(it.a))['شاد','خوشحال','شادی‌آور'].forEach(w=>good.add(w));
   const others=it.w?it.w:mix([...new Set(pool.map(p=>p.a))].filter(a=>!good.has(a)&&!words(a).some(w=>[...good].some(x=>words(x).includes(w))))).slice(0,3);
-  app.innerHTML=`<div class="play"><div class="top"><button class="pill" id="back">نقشه</button><span class="pill coins">🪙 ${fn(P.coins)}</span><div class="lives" aria-label="جان">${[0,1,2].map(k=>HEART(k<lives)).join('')}</div></div><div class="dots">${list.slice(0,LEVELS[n].length).map((_,k)=>`<i class="${k<i?'on':''}"></i>`).join('')}</div>${boss?`<div class="foe">${octopus('idle',110)}<div class="hp"><i style="width:${100-i/list.length*100}%"></i></div></div>`:''}<div class="sign"><span class="${kind=='ant'?'ant':''}">${kind=='syn'?'هم‌معنیِ':kind=='ant'?'مخالفِ':kind=='fam'?'هم‌خانواده‌ی':subject+(subject=='ریاضی'?'، فصل ':'، درس ')+it.d}</span><div class="word ${kind=='quiz'?'ask':''}">${it.q}</div></div><div class="guide">${hero('idle',boss?90:130)}</div><div class="opts">${mix([it.a,...others]).map(o=>`<button>${o}</button>`).join('')}</div></div>`;
+  app.innerHTML=`<div class="play"><div class="top"><button class="pill" id="back">نقشه</button><span class="pill coins">🪙 ${fn(P.coins)}</span><div class="lives" aria-label="جان">${[0,1,2].map(k=>HEART(k<lives)).join('')}</div></div><div class="dots">${list.slice(0,LEVELS[n].length).map((_,k)=>`<i class="${k<i?'on':''}"></i>`).join('')}</div>${boss?`<div class="foe">${octopus('idle',110)}<div class="hp"><i style="width:${100-i/list.length*100}%"></i></div></div>`:''}<div class="sign"><span class="${kind=='ant'?'ant':''}">${kind=='syn'?'هم‌معنیِ':kind=='ant'?'مخالفِ':kind=='fam'?'هم‌خانواده‌ی':TOPIC[subject]?TOPIC[subject][it.d]:subject+(subject=='ریاضی'?'، فصل ':'، درس ')+it.d}</span><div class="word ${kind=='quiz'?'ask':''}">${it.q}</div></div><div class="guide">${hero('idle',boss?90:130)}</div><div class="opts">${mix([it.a,...others]).map(o=>`<button>${o}</button>`).join('')}</div></div>`;
   scrollTo(0,0);
   document.getElementById('back').onclick=()=>{n=-1;map()};
   const bs=[...app.querySelectorAll('.opts button')];

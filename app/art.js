@@ -2,6 +2,7 @@
 const INK='#14365c';
 function hoopoe(mood,w){const sad=mood=='sad';
  return `<svg width="${w}" viewBox="0 0 140 140" stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+ ${typeof outfit=="function"?outfit("back"):""}
  <g fill="#f29a3f">${[-62,-36,-10,16,42].map(a=>`<g transform="rotate(${sad?a*.4-25:a} 70 46)"><path d="M70 46C58 32 60 14 70 4C80 14 82 32 70 46Z"/><circle cx="70" cy="10" r="5" fill="${INK}"/></g>`).join('')}</g>
  <path d="M42 108L14 128L46 126Z" fill="#14365c"/><path d="M58 124v12m-8 0h16M84 124v12m-8 0h16" fill="none"/>
  <ellipse cx="70" cy="96" rx="34" ry="32" fill="#f7ad55"/><ellipse cx="76" cy="106" rx="20" ry="20" fill="#fff0d4" stroke="none"/>
@@ -24,7 +25,7 @@ function worldMap(levels,stars,fa){
   s+=`<g class="isle ${open?'':'lock'} ${now?'now':''}" data-i="${i}" role="button" transform="translate(${x} ${y})">
   <ellipse cy="50" rx="62" ry="14" fill="rgba(30,10,70,.28)"/><path d="M-66 16Q-44 58 0 62Q44 58 66 16Z" fill="#9a5f3c"/><ellipse cy="14" rx="66" ry="30" fill="#ffe3a3" stroke="${INK}" stroke-width="3"/><ellipse cy="7" rx="48" ry="20" fill="#56c46a" stroke="${INK}" stroke-width="2.5"/>${palm(i%2?40:-40,10,.8)}
   <g class="flag"><circle cy="-8" r="29" fill="${last?'#ff6b57':'#ffc52e'}" stroke="${INK}" stroke-width="4"/><text y="3" text-anchor="middle" font-size="30" font-weight="bold" fill="${INK}">${last?'🏆':open?fa(i+1):'🔒'}</text></g>
-  <rect x="-62" y="26" width="124" height="25" rx="12" fill="#fffaf0" stroke="${INK}" stroke-width="2.5"/><text y="44" text-anchor="middle" font-size="15" font-weight="bold" fill="${INK}" direction="rtl">${last?'گنج':(levels[i][0].d=='۰'?'':(levels[i][0].b=='ریاضی'?'فصل ':'درس ')+levels[i][0].d+' ')+({syn:'مترادف',ant:'متضاد',fam:'هم‌خانواده',quiz:''})[levels[i][0].k]}</text>
+  <rect x="-62" y="26" width="124" height="25" rx="12" fill="#fffaf0" stroke="${INK}" stroke-width="2.5"/><text y="44" text-anchor="middle" font-size="15" font-weight="bold" fill="${INK}" direction="rtl">${last?'گنج':(typeof TOPIC!='undefined'&&TOPIC[levels[i][0].b])?TOPIC[levels[i][0].b][levels[i][0].d]:(levels[i][0].d=='۰'?'':(levels[i][0].b=='ریاضی'?'فصل ':'درس ')+levels[i][0].d+' ')+({syn:'مترادف',ant:'متضاد',fam:'هم‌خانواده',quiz:''})[levels[i][0].k]}</text>
   ${stars[i]?[0,1,2].map(k=>`<g transform="translate(${-33+k*23} -62) scale(.55)">${STAR(k<stars[i]).replace('<svg viewBox="0 0 40 38">','').replace('</svg>','')}</g>`).join(''):''}</g>`;
  }
  return s+'</svg>';

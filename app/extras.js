@@ -12,7 +12,7 @@ const WEAR={
  glasses:{n:'عینک',c:60,slot:'eyes',svg:`<g fill="none" ${S_}><circle cx="68" cy="54" r="11"/><circle cx="91" cy="54" r="10"/><path d="M79 53h2M57 52L46 49"/></g>`},
  scarf:{n:'شال قرمز',c:80,slot:'neck',svg:`<path d="M46 77Q70 92 98 76l2 10Q72 102 45 88Z" fill="#e5484d" ${S_}/><path d="M50 87l-8 26 14 2 6-24Z" fill="#e5484d" ${S_}/>`},
 };
-const outfit=()=>Object.values(P.wear).map(k=>WEAR[k]?WEAR[k].svg:'').join('');
+let outfit=()=>Object.values(P.wear).map(k=>WEAR[k]?WEAR[k].svg:'').join('');
 const g_=b=>`<g ${S_}>${b}</g>`;
 const DECO={
  hut:{n:'کلبه',c:100,s:g_('<ellipse cx="6" rx="40" ry="7" fill="rgba(30,10,50,.25)" stroke="none"/><path d="M24 0l14-9v-20l-14 7Z" fill="#8f5f2c"/><path d="M0-46l16-7 30 24-14 9Z" fill="#b98325"/><path d="M-24 0v-22h48V0Z" fill="#c98f4b"/><path d="M-32-20L0-46l32 26Z" fill="#e2b04a"/><path d="M-7 0v-14H7V0Z" fill="#6b3f1d"/>')},

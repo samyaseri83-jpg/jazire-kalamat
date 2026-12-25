@@ -33,13 +33,13 @@ function unicorn(mood,w){
   :`<g class="eye"><ellipse cx="${x}" cy="${y}" rx="${rx+3}" ry="${ry+3}" fill="#fff"/><ellipse cx="${x+2}" cy="${y+1}" rx="${rx}" ry="${ry}" fill="url(#u-eye)"/><circle cx="${x+rx*.4}" cy="${y-ry*.42}" r="${rx*.42}" fill="#ffffff"/><circle cx="${x-rx*.35}" cy="${y+ry*.4}" r="${rx*.2}" fill="#ffffff"/><path d="M${x-rx-6} ${y-ry*.45}Q${x} ${y-ry-13} ${x+rx+5} ${y-ry*.45}" fill="none" stroke="#3b1647" stroke-width="6" stroke-linecap="round"/></g>`;
  return `<svg width="${w}" viewBox="0 -55 345 420">
  <ellipse cx="170" cy="348" rx="95" ry="14" fill="rgba(40,10,70,.22)"/>
- <g class="tail">${tail}</g>${leg(128,c,52)}${leg(214,c,52)}<ellipse cx="172" cy="260" rx="78" ry="58" fill="${c}"/>${leg(108,c,60)}${leg(190,c,60)}
+ <g transform="translate(18 49) scale(2.2)">${outfit('back')}</g><g class="tail">${tail}</g>${leg(128,c,52)}${leg(214,c,52)}<ellipse cx="172" cy="260" rx="78" ry="58" fill="${c}"/>${leg(108,c,60)}${leg(190,c,60)}
  <g class="head"><path d="M150 100L138 38l56 40Z" fill="${c}"/><path d="M153 87l-7-33 30 24Z" fill="url(#u-m0)"/>
  <path d="M188 86L218 4l20 88Z" fill="url(#u-horn)"/><path d="M199 67l33-6M205 48l23-5M211 30l13-3" stroke="#c77a00" stroke-width="4" stroke-linecap="round"/>
  <circle cx="194" cy="152" r="86" fill="${c}"/><ellipse cx="262" cy="190" rx="54" ry="42" fill="url(#u-muz)"/><ellipse cx="292" cy="178" rx="5" ry="8" fill="rgb(184,87,143)"/>
  <path d="${sad?'M250 218q22-16 44-2':'M250 208q22 18 44-2'}" fill="none" stroke="#8f2f66" stroke-width="5" stroke-linecap="round"/>
  ${eye(196,142,20,27)}${eye(253,136,13,22)}<ellipse cx="190" cy="193" rx="19" ry="11" fill="rgba(255,95,149,.45)"/>${mane}
- <g transform="translate(-38.5 -36) scale(3.185)">${outfit()}</g></g></svg>`}
+ <g transform="translate(-38.5 -36) scale(3.185)">${outfit('head')}</g></g><g transform="translate(18 49) scale(2.2)">${outfit('body')}</g></svg>`}
 // ابر، خورشید و تپه‌های پس‌زمینه
 document.body.insertAdjacentHTML('afterbegin',`<div id="sky" aria-hidden="true"><i class="sun"></i><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i>
 <svg viewBox="0 0 400 140" preserveAspectRatio="none"><path d="M0 80Q70 20 150 70T300 60T400 50V140H0Z" fill="#8d6cc0"/><path d="M0 105Q90 60 190 100T400 90V140H0Z" fill="#4f9fc4"/><path d="M0 122Q100 100 200 122T400 115V140H0Z" fill="#2b79a8"/></svg></div>`);
