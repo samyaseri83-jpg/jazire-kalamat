@@ -1,16 +1,5 @@
 // ورژن ۵: انتخاب شخصیت، صدا و انیمیشن
 const UNI={white:['#ffffff','سفید'],pink:['#ffc4e1','صورتی'],purple:['#d9c2ff','بنفش']};
-function unicorn(mood,w){const c=(UNI[P.color]||UNI.white)[0],sad=mood=='sad';
- const mane=['#ff5d73','#ffb13d','#ffe14d','#59d98e','#4cc3ff','#9d7bff'];
- return `<svg width="${w}" viewBox="0 0 140 140" stroke="#14365c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
- <g class="tail">${mane.slice(0,4).map((m,i)=>`<path d="M42 ${96+i*5}Q${8+i*4} ${86+i*8} ${14+i*6} ${124+i*3}" fill="none" stroke="${m}" stroke-width="7"/>`).join('')}</g>
- <path d="M52 112v20h12v-16M80 116v16h12v-20" fill="${c}"/><ellipse cx="70" cy="100" rx="32" ry="25" fill="${c}"/>
- <path d="M66 36L80 0l8 36Z" fill="#ffd23f"/><path d="M72 26l12-4M75 16l8-3" stroke-width="2"/>
- <path d="M52 42L46 18l20 16Z" fill="${c}"/>
- <circle cx="74" cy="60" r="27" fill="${c}"/><ellipse cx="100" cy="73" rx="20" ry="${sad?13:15}" fill="${c}"/><circle cx="108" cy="70" r="2.5" fill="#14365c" stroke="none"/><path d="${sad?'M98 83q7-6 14 0':'M96 79q8 8 16-1'}" fill="none"/>
- <g class="mane">${mane.map((m,i)=>`<circle cx="${62-i*4-(i>2?3:0)}" cy="${36+i*12}" r="${12-i*.8}" fill="${m}"/>`).join('')}</g>
- ${mood=='happy'?'<path d="M66 56q6-9 12 0M86 55q5-8 10 0" fill="none"/>':'<g class="eye"><circle cx="74" cy="55" r="7" fill="#14365c"/><circle cx="76" cy="52" r="2.5" fill="#fff" stroke="none"/><circle cx="92" cy="54" r="5" fill="#14365c"/></g>'}
- <circle cx="76" cy="72" r="5" fill="#ff7fa0" stroke="none" opacity=".6"/>${outfit()}</svg>`}
 const hero=(mood,w)=>`<div class="hero-c ${mood}">${P.hero=='uni'?unicorn(mood,w):hoopoe(mood,w)}</div>`;
 const heroName=()=>P.hero=='uni'?'یونیکورن':'هدهد';
 function octopus(mood,w){return `<svg class="boss ${mood}" width="${w}" viewBox="0 0 120 100" stroke="#14365c" stroke-width="3" stroke-linecap="round">

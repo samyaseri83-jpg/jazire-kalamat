@@ -22,7 +22,7 @@ function worldMap(levels,stars,fa){
  for(let i=0;i<n;i++){
   const [x,y]=pos(i),last=i==levels.length,open=last?levels.every((_,j)=>stars[j]):i==0||!!stars[i-1],now=open&&!stars[i];
   s+=`<g class="isle ${open?'':'lock'} ${now?'now':''}" data-i="${i}" role="button" transform="translate(${x} ${y})">
-  <ellipse cy="22" rx="78" ry="34" fill="#7fe3e0" opacity=".6"/><ellipse cy="14" rx="66" ry="30" fill="#ffe3a3" stroke="${INK}" stroke-width="3"/><ellipse cy="7" rx="48" ry="20" fill="#56c46a" stroke="${INK}" stroke-width="2.5"/>${palm(i%2?40:-40,10,.8)}
+  <ellipse cy="50" rx="62" ry="14" fill="rgba(30,10,70,.28)"/><path d="M-66 16Q-44 58 0 62Q44 58 66 16Z" fill="#9a5f3c"/><ellipse cy="14" rx="66" ry="30" fill="#ffe3a3" stroke="${INK}" stroke-width="3"/><ellipse cy="7" rx="48" ry="20" fill="#56c46a" stroke="${INK}" stroke-width="2.5"/>${palm(i%2?40:-40,10,.8)}
   <g class="flag"><circle cy="-8" r="29" fill="${last?'#ff6b57':'#ffc52e'}" stroke="${INK}" stroke-width="4"/><text y="3" text-anchor="middle" font-size="30" font-weight="bold" fill="${INK}">${last?'🏆':open?fa(i+1):'🔒'}</text></g>
   <rect x="-62" y="26" width="124" height="25" rx="12" fill="#fffaf0" stroke="${INK}" stroke-width="2.5"/><text y="44" text-anchor="middle" font-size="15" font-weight="bold" fill="${INK}" direction="rtl">${last?'گنج':(levels[i][0].d=='۰'?'':(levels[i][0].b=='ریاضی'?'فصل ':'درس ')+levels[i][0].d+' ')+({syn:'مترادف',ant:'متضاد',fam:'هم‌خانواده',quiz:''})[levels[i][0].k]}</text>
   ${stars[i]?[0,1,2].map(k=>`<g transform="translate(${-33+k*23} -62) scale(.55)">${STAR(k<stars[i]).replace('<svg viewBox="0 0 40 38">','').replace('</svg>','')}</g>`).join(''):''}</g>`;

@@ -69,3 +69,25 @@ button:focus-visible{outline:4px solid #fff}
 #mute{position:fixed;left:10px;bottom:12px;z-index:7;background:#fffaf0;border:3px solid #14365c;border-radius:50%;width:48px;height:48px;font-size:22px}
 .colors{display:flex;gap:10px;justify-content:center}.colors button{border:4px solid var(--ink);border-radius:20px;padding:10px 18px}.colors button.on{box-shadow:0 0 0 5px var(--sun)}
 .fish{position:fixed;font-size:32px;pointer-events:none;bottom:60px;right:-50px;animation:swim 11s linear infinite}@keyframes swim{to{transform:translate(-120vw,-50px)}}
+/* ورژن ۷ */
+body{background:linear-gradient(#4a3fb0,#b765b8 45%,#ffab9a 72%,#ffd59a) fixed}
+#sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#sky svg{position:absolute;bottom:0;width:100%;height:150px}
+#sky i{position:absolute;display:block}
+.sun{width:90px;height:90px;border-radius:50%;left:24px;top:90px;background:radial-gradient(circle at 35% 30%,#fffbe0,#ffd66b 60%,#ffa45c);box-shadow:0 0 50px 18px #ffd66b66}
+.cloud{width:120px;height:36px;border-radius:30px;background:linear-gradient(#fff,#e3d3ff);opacity:.75;animation:drift 40s linear infinite}
+.cloud::before,.cloud::after{content:'';position:absolute;border-radius:50%;background:#fff;width:52px;height:52px;left:18px;top:-24px}
+.cloud::after{width:40px;height:40px;left:62px;top:-14px}
+.c1{top:14%;animation-delay:-8s}.c2{top:42%;transform:scale(.7);animation-delay:-24s;animation-duration:55s}.c3{top:66%;animation-delay:-36s;animation-duration:48s}
+@keyframes drift{from{left:-150px}to{left:110%}}
+.opts button,.menu button,.pill,.big,.colors button,#mute,.tabs button{border:2px solid #fff;box-shadow:0 7px 0 #7a4a9a,0 12px 18px #2a0f4a55,inset 0 -8px 14px #7a2a8a2e,inset 0 6px 10px #ffffffaa}
+.opts button{background:linear-gradient(#fffdf2,#ffdf9c)}.opts button.ok{background:linear-gradient(#d6ffd0,#5fd67a)}.opts button.no{background:linear-gradient(#ffc2b5,#ff5f4d)}
+.menu button{background:linear-gradient(#fff,#e9ddff)}.big{background:linear-gradient(#fff0a0,#ffb627)}
+.sign{border:3px solid #ffe0b0;background:linear-gradient(#e9b774,#b5763a);box-shadow:0 9px 0 #6b3f1d,0 16px 24px #2a0f4a55,inset 0 6px 10px #ffffff66}
+.end{border:3px solid #fff;background:linear-gradient(#fff,#f0e4ff);box-shadow:0 10px 0 #7a4a9a,0 20px 30px #2a0f4a66}
+.hint,.title{text-shadow:0 2px 6px #2a0f4a}
+.tail{transform-box:fill-box;transform-origin:100% 20%}
+.head{transform-box:fill-box;transform-origin:40% 90%;animation:nod 3s ease-in-out infinite}@keyframes nod{50%{transform:rotate(3deg)}}
+.hair{transform-box:fill-box;animation:wave 1.6s ease-in-out infinite alternate}@keyframes wave{to{transform:translateX(-6px)}}
+.hero-c svg,.boss{filter:drop-shadow(0 10px 8px #2a0f4a44)}
+.hero{background:none}
