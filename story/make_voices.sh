@@ -7,6 +7,7 @@ mkdir -p story/voices
 while IFS='|' read -r id who text; do
   [ -f story/voices/$id.mp3 ] && [[ $id == *-* ]] && [ "${id%%-*}" -ge 7 ] && continue
   s=$(grep -m1 "^$id|" story/spoken.txt | cut -d'|' -f2- || true); [ -n "$s" ] && text=$s
+  [[ $id == e* ]] && [ -f story/voices/$id.mp3 ] && continue
   case $who in
     h) p=1.22; e='' ;;
     u) p=1.34; e='' ;;
@@ -14,4 +15,4 @@ while IFS='|' read -r id who text; do
   esac
   echo "$text" | piper -m /tmp/g.onnx -f /tmp/v.wav
   ffmpeg -y -loglevel error -i /tmp/v.wav -af "aresample=22050,asetrate=22050*$p,aresample=22050,atempo=$(python3 -c "print(1.02/$p)")$e,loudnorm" -ar 22050 -ac 1 -b:a 56k story/voices/$id.mp3 </dev/null
-done < story/lines.txt
+done < <(cat story/lines.txt story/spell.txt)

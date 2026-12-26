@@ -108,3 +108,5 @@ body{background:linear-gradient(#4a3fb0,#b765b8 45%,#ffab9a 72%,#ffd59a) fixed}
 .ans10{background:#fffaf0;border-radius:16px;padding:10px;margin:12px 0;font-weight:bold}
 .rep{background:#fffaf0;border-radius:18px;padding:14px;text-align:right;margin-bottom:70px}.rep p{border-bottom:1px solid #0002;padding:6px 0}
 .half10{display:block;margin:12px auto 60px}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}.tiles button{background:#fffaf0;border-radius:14px;min-width:54px;padding:8px;font-size:28px;box-shadow:0 5px 0 #0004}.tiles button:disabled{opacity:.3}
+.big10{font-size:30px}.big10 small{font-size:15px}
