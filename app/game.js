@@ -5,7 +5,7 @@ const num=d=>+d.replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
 const words=s=>s.split(/[،\s]+/).filter(w=>w.length>2);
 const QS=QUIZ.trim().split('\n').map(l=>{const[b,d,q,a,...w]=l.split('|');return{b,d,q,a,w,k:'quiz'}});
 const SUBJECTS=['فارسی','دستور','شعر','علوم','ریاضی','اجتماعی'];
-const TOPIC={'دستور':{'۱':'فعل','۲':'نهاد','۳':'مفعول','۴':'صفت','۵':'نشانه‌ها','۶':'جمله‌ها'},'شعر':{'۱':'خرد','۲':'باز باران','۳':'روباه و زاغ'}};
+const TOPIC={'دستور':{'۱':'فعل','۲':'نهاد','۳':'مفعول','۴':'صفت','۵':'نشانه‌ها','۶':'جمله‌ها'},'شعر':{'۱':'خرد','۲':'باز باران','۳':'روباه و زاغ','۴':'سعدی و فردوسی'}};
 function levelsOf(sub){
  const out=[],src=sub=='فارسی'?ALL:QS.filter(x=>x.b==sub);
  [...new Set(src.map(x=>x.d))].sort((a,b)=>num(a)-num(b)).forEach(d=>['syn','ant','fam','quiz'].forEach(k=>{

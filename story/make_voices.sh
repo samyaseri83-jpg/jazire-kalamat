@@ -5,6 +5,8 @@ u=https://huggingface.co/omid3098/dio-piper-fa/resolve/main/fa_IR-dio-piper-fa.o
 curl -sfL "$u" -o /tmp/g.onnx; curl -sfL "$u.json" -o /tmp/g.onnx.json
 mkdir -p story/voices
 while IFS='|' read -r id who text; do
+  [ -f story/voices/$id.mp3 ] && [[ $id == *-* ]] && [ "${id%%-*}" -ge 7 ] && continue
+  s=$(grep -m1 "^$id|" story/spoken.txt | cut -d'|' -f2- || true); [ -n "$s" ] && text=$s
   case $who in
     h) p=1.22; e='' ;;
     u) p=1.34; e='' ;;

@@ -22,8 +22,21 @@ const SFX={
  drum:()=>[0,.15,.3,.4,.5,.56,.62,.68].forEach(t=>tone(110,t,.1,'square',.12,60)),
 };
 function sfx(n){if(P.mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!='running')ac.resume();SFX[n]()}catch(e){}}
-// موسیقی آرام نقشه
-let note=0;setInterval(()=>{if(!P.mute&&ac&&!document.hidden&&document.querySelector('.map'))tone([392,440,523,587,659,587,523,440][note++%8],0,.5,'sine',.035)},480);
+// موسیقی هیجانی: طبل، باس و ملودی شاد؛ هنگام داستان خاموش است
+let beat=0;
+const MEL=[659,0,784,880,988,0,880,784,659,784,880,0,1175,988,880,0,523,659,784,0,1046,988,784,0,587,740,880,988,1175,0,1319,0],BASS=[165,165,220,220,131,131,147,147];
+let noiseBuf;
+function hiss(d,vol,freq){if(!noiseBuf){noiseBuf=ac.createBuffer(1,ac.sampleRate/2,ac.sampleRate);const a=noiseBuf.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
+ const s=ac.createBufferSource(),h=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;s.buffer=noiseBuf;h.type='highpass';h.frequency.value=freq;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(h);h.connect(g);g.connect(ac.destination);s.start(t);s.stop(t+d)}
+setInterval(()=>{if(P.mute||!ac||document.hidden||!document.querySelector('#app .play,#app .map')||document.querySelector('.tale'))return;
+ const i=beat++%32,q=!document.querySelector('.map')&&document.querySelector('.lives'),v=q?.45:1,boss=document.querySelector('.foe');
+ if(i%4==0)tone(150,0,.16,'sine',.2*v,45);
+ if(i%8==4)hiss(.12,.07*v,1500);
+ hiss(.03,(i%2?.035:.018)*v,7000);
+ if(i%2==0)tone(BASS[(i>>2)%8]*(i%4?2:1)*(boss?.75:1),0,.16,'triangle',.09*v);
+ if(MEL[i])tone(MEL[i]*(boss?.75:1),0,.17,'square',.028*v);
+},214);
+document.addEventListener('pointerdown',()=>{if(!P.mute){ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!='running')ac.resume()}});
 function muteBtn(){let b=document.getElementById('mute');if(!b){b=document.createElement('button');b.id='mute';b.setAttribute('aria-label','صدا');document.body.appendChild(b);b.onclick=()=>{P.mute=!P.mute;save();muteBtn()}}b.textContent=P.mute?'🔇':'🔊'}
 function fly(from,to,txt,cls){if(!from||!to)return;const a=from.getBoundingClientRect(),b=to.getBoundingClientRect(),e=document.createElement('i');e.className='fly '+(cls||'');e.innerHTML=txt;document.body.appendChild(e);
  const x=a.left+a.width/2-20,y=a.top+a.height/2-20,dx=b.left+b.width/2-20-x,dy=b.top+b.height/2-20-y;e.style.left=x+'px';e.style.top=y+'px';

@@ -1,7 +1,7 @@
 name: Story voices
 on:
   push:
-    paths: ['story/lines.txt', 'story/make_voices.sh', '.github/workflows/voices.yml']
+    paths: ['story/lines.txt', 'story/spoken.txt', 'story/make_voices.sh', '.github/workflows/voices.yml']
 permissions:
   contents: write
 jobs:
