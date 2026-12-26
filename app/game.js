@@ -43,7 +43,7 @@ function map(){
 }
 function play(n){
  const list=mix(LEVELS[n]),kind=list[0].k,pool=kind=='syn'?syn:kind=='ant'?ant:kind=='fam'?fam:[];
- let i=0,lives=3,wrong=0,streak=0;
+ let i=0,lives=3,wrong=0,streak=0,miss2=0;
  // آخرین مرحله‌ی هر درس، نبرد با غول است
  const boss=!LEVELS[n+1]||LEVELS[n+1][0].d!=LEVELS[n][0].d;if(boss)sfx('roar');
  function ask(){
@@ -57,22 +57,29 @@ function play(n){
   scrollTo(0,0);
   document.getElementById('back').onclick=()=>{n=-1;map()};
   const bs=[...app.querySelectorAll('.opts button')];
+  // جادوی نصف: دو گزینه‌ی غلط کم می‌شود؛ بعد از دو غلط پشت سر هم رایگان است
+  const free=miss2>=2;app.querySelector('.play').insertAdjacentHTML('beforeend',`<button class="pill half10">🪄 جادوی نصف ${free?'(رایگان)':'(۳۰ سکه)'}</button>`);
+  const half=app.querySelector('.half10');half.onclick=()=>{if(!free){if(P.coins<30){half.textContent='سکه کم است';return}P.coins-=30;save()}miss2=0;mix(bs.filter(x=>x.textContent!=it.a)).slice(0,2).forEach(x=>x.style.visibility='hidden');app.querySelector('.coins').textContent='🪙 '+fn(P.coins);half.remove();sfx('buy')};
   bs.forEach(b=>b.onclick=()=>{
-   bs.forEach(x=>x.disabled=true);
+   bs.forEach(x=>x.disabled=true);half.remove();
    const ok=b.textContent==it.a;const guide=app.querySelector('.guide'),foe=app.querySelector('.foe');
+   record(it,ok,subject);miss2=ok?0:miss2+1;
    b.classList.add(ok?'ok':'no');app.querySelector('.guide').innerHTML=hero(ok?'happy':'sad',130);
    if(ok){i++;streak++;const combo=streak>=3;earn(combo?20:10);sfx(combo&&streak%3==0?'combo':'ok');sfx('coin');
     if(combo){app.querySelector('.play').classList.add('combo');if(streak%3==0)app.insertAdjacentHTML('beforeend','<div class="banner">آتش! سکه دوبرابر</div>')}
     const bar=app.querySelector('.coins');bar.textContent='🪙 '+fn(P.coins);fly(b,bar,'🪙');
     if(foe){fly(guide,foe,P.hero=='uni'?'🌟':'✨');setTimeout(()=>{sfx('hit');foe.firstElementChild.outerHTML=octopus('hit',110);foe.querySelector('.hp i').style.width=100-i/list.length*100+'%'},500)}
    }else{sfx('bad');streak=0;app.querySelector('.play').classList.remove('combo');lives--;wrong++;bs.find(x=>x.textContent==it.a).classList.add('ok');list.push(list.splice(i,1)[0])}
-   setTimeout(()=>{if(n<0)return;if(!lives)end(false);else if(i>=list.length)end(true);else ask()},ok?(foe?1200:800):1700);
+   const go=()=>{if(n<0)return;if(!lives)end(false);else if(i>=list.length)end(true);else ask()};
+   if(ok)setTimeout(go,foe?1200:800);
+   else{app.querySelector('.play').insertAdjacentHTML('beforeend',`<p class="hint">${WHY[it.q]||''}</p><button class="big" id="got">فهمیدم</button>`);const g=document.getElementById('got');g.onclick=go;g.scrollIntoView({block:'nearest'})}
   });
  }
  function end(win){
   const s=win?Math.max(1,3-wrong):0;
   if(win){stars[n]=Math.max(s,stars[n]||0);try{saved[key(LEVELS[n])]=stars[n];localStorage.setItem('vazhe2',JSON.stringify(saved))}catch(e){}if(!wrong)earn(50);for(const[k,d]of Object.entries(DECO))if(d.gift==subject&&LEVELS.every((_,j)=>stars[j])&&!P.own.includes(k)){P.own.push(k);save()}flown=n;party();sfx('win')}
-  app.innerHTML=`<div class="end">${hero(win?'happy':'sad',170)}<h2>${win?(boss?'غول فرار کرد! آفرین':'آفرین! به ساحل رسیدی'):'دوباره امتحان کن، می‌توانی!'}</h2><div class="stars">${[0,1,2].map(k=>STAR(k<s)).join('')}</div>${win&&!wrong?'<p>🪙 '+fn(50)+' سکه‌ی جایزه برای بازیِ بی‌اشتباه!</p>':''}<button class="big" id="go">${win?'برو به نقشه':'از اول'}</button></div>`;
+  const piece=win&&boss?bossWon(LEVELS[n][0].d):'';
+  app.innerHTML=`<div class="end">${hero(win?'happy':'sad',170)}<h2>${win?(boss?'غول فرار کرد! آفرین':'آفرین! به ساحل رسیدی'):'دوباره امتحان کن، می‌توانی!'}</h2><div class="stars">${[0,1,2].map(k=>STAR(k<s)).join('')}</div>${win&&!wrong?'<p>🪙 '+fn(50)+' سکه‌ی جایزه برای بازیِ بی‌اشتباه!</p>':''}${piece?'<p class="hint">'+piece+'</p>':''}<button class="big" id="go">${win?'برو به نقشه':'از اول'}</button></div>`;
   document.getElementById('go').onclick=()=>win?map():play(n);
  }
  ask();
