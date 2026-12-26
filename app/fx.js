@@ -28,7 +28,7 @@ const MEL=[659,0,784,880,988,0,880,784,659,784,880,0,1175,988,880,0,523,659,784,
 let noiseBuf;
 function hiss(d,vol,freq){if(!noiseBuf){noiseBuf=ac.createBuffer(1,ac.sampleRate/2,ac.sampleRate);const a=noiseBuf.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
  const s=ac.createBufferSource(),h=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;s.buffer=noiseBuf;h.type='highpass';h.frequency.value=freq;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(h);h.connect(g);g.connect(ac.destination);s.start(t);s.stop(t+d)}
-setInterval(()=>{if(P.mute||!ac||document.hidden||!document.querySelector('#app .play,#app .map')||document.querySelector('.tale'))return;
+setInterval(()=>{if(P.mute||!ac||document.hidden||!document.querySelector('#app .play,#app .map')||document.querySelector('.tale,.tiles'))return;
  const i=beat++%32,q=!document.querySelector('.map')&&document.querySelector('.lives'),v=q?.45:1,boss=document.querySelector('.foe');
  if(i%4==0)tone(150,0,.16,'sine',.2*v,45);
  if(i%8==4)hiss(.12,.07*v,1500);
