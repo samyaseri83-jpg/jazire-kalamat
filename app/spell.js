@@ -12,7 +12,7 @@ function spellRound(g){
   if(i>=list.length){party();sfx('win');screen10('آفرین!',`<div class="guide">${hero('happy',150)}</div><p class="hint">${fa(right)} از ${fa(list.length)} درست</p>`,spellMenu);return}
   const[w,p,s,v]=list[i],build=i%2==1,blank=s.split(w).join('ـــــ');
   const it={k:'spell',d:name,q:gap(w,p)+' ('+blank+')',a:w[p],w:[...letters].filter(c=>c!=w[p])};
-  const play=()=>{if(P.mute)return;player&&player.pause();player=new Audio('voices/'+v+'.mp3');player.play().catch(()=>{})};
+  const play=(force)=>{if(P.mute&&force!==true)return;player&&player.pause();player=new Audio('voices/'+v+'.mp3');player.play().catch(()=>{})};
   const done=ok=>{record(it,ok,'املا');if(ok){right++;earn(10);sfx('ok')}else sfx('bad');
    app.querySelector('.play').insertAdjacentHTML('beforeend',`<div class="ans10 big10">${ok?'✅':'شکل درست:'} ${w}<br><small>${s}</small></div><button class="big" id="nx">فهمیدم</button>`);
    const n=document.getElementById('nx');n.onclick=()=>{player&&player.pause();i++;next()};n.scrollIntoView({block:'nearest'})};
@@ -25,7 +25,7 @@ function spellRound(g){
    const stack=[],el=document.getElementById('built'),show=()=>el.textContent=stack.map(b=>b.textContent).join('')||'\u00a0';
    $$('.tiles button').forEach(b=>b.onclick=()=>{b.disabled=true;stack.push(b);show()});
    document.getElementById('del').onclick=()=>{const b=stack.pop();if(b)b.disabled=false;show()};
-   document.getElementById('hear').onclick=play;
+   document.getElementById('hear').onclick=()=>play(true);
    document.getElementById('peek').onclick=()=>{el.textContent=w;setTimeout(show,1500)};
    document.getElementById('chk').onclick=()=>{if(!stack.length)return;const ok=el.textContent==w;$$('.tiles button,#del,#chk,#peek').forEach(x=>x.disabled=true);done(ok)};
    play();

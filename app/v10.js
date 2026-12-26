@@ -77,7 +77,7 @@ function matchGame(sub){
   if(round==3){party();sfx('win');screen10('آفرین!','<p class="hint">هر سه تخته را وصل کردی.</p>',map);return}
   const set=[],seen=new Set();for(const x of src.splice(0)){if(set.length<4&&!seen.has(x.a)&&!seen.has(x.q)&&x.q.length<60){set.push(x);seen.add(x.a);seen.add(x.q)}else src.push(x)}
   screen10('وصل کن '+fa(round+1)+' از ۳',`<div class="match"><div>${mix(set).map(x=>`<button data-l="${set.indexOf(x)}">${x.k=='quiz'?x.q:askText(x)}</button>`).join('')}</div><div>${mix(set).map(x=>`<button data-r="${set.indexOf(x)}">${x.a}</button>`).join('')}</div></div>`,map);
-  let sel=null,left=4;
+  let sel=null,left=set.length;
   $$('[data-l]').forEach(b=>b.onclick=()=>{$$('[data-l]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b});
   $$('[data-r]').forEach(b=>b.onclick=()=>{if(!sel)return;const it=set[sel.dataset.l];
    if(b.dataset.r==sel.dataset.l){b.classList.add('ok');sel.classList.add('ok');b.disabled=sel.disabled=true;sel=null;earn(5);sfx('ok');if(!--left){round++;setTimeout(next,900)}}
